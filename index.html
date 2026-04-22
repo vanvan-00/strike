@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <meta name="theme-color" content="#0a0a0f"/>
+  <title>NEON SIEGE — Cyberpunk FPS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ══════════════ MENU ══════════════ -->
+  <div id="screen-menu" class="screen active">
+    <div class="menu-scanlines"></div>
+    <div class="menu-content">
+      <div class="title-block">
+        <div class="title-sub">// SISTEMA INICIALIZADO //</div>
+        <h1 class="title-main">NEON<br/><span>SIEGE</span></h1>
+        <div class="title-tag">CYBERPUNK FPS v1.0</div>
+      </div>
+
+      <div class="menu-stats-row">
+        <div class="mstat">
+          <span class="mstat-label">RECORDE</span>
+          <span class="mstat-val" id="menu-best">--:--</span>
+        </div>
+        <div class="mstat">
+          <span class="mstat-label">KILLS</span>
+          <span class="mstat-val" id="menu-kills">0</span>
+        </div>
+      </div>
+
+      <button class="btn-start" id="btn-start">
+        <span class="btn-glow"></span>
+        ▶ INICIAR MISSÃO
+      </button>
+
+      <div class="controls-hint">
+        <div class="hint-row"><span class="k">WASD</span> Mover &nbsp;|&nbsp; <span class="k">MOUSE</span> Olhar &nbsp;|&nbsp; <span class="k">LMB</span> Atirar</div>
+        <div class="hint-row">Mobile: <span class="k">JOYSTICK</span> + <span class="k">FIRE</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ GAME OVER ══════════════ -->
+  <div id="screen-gameover" class="screen">
+    <div class="menu-scanlines"></div>
+    <div class="menu-content">
+      <div class="go-label">// MISSÃO ENCERRADA //</div>
+      <h2 class="go-title">ELIMINADO</h2>
+      <div class="go-stats">
+        <div class="go-stat"><span>KILLS</span><strong id="go-kills">0</strong></div>
+        <div class="go-stat"><span>TEMPO</span><strong id="go-time">00:00</strong></div>
+        <div class="go-stat"><span>RECORDE</span><strong id="go-best">--:--</strong></div>
+      </div>
+      <button class="btn-start" id="btn-retry">↺ NOVA MISSÃO</button>
+    </div>
+  </div>
+
+  <!-- ══════════════ GAME ══════════════ -->
+  <div id="screen-game" class="screen">
+
+    <!-- CANVAS RAYCASTER -->
+    <canvas id="rc"></canvas>
+
+    <!-- HUD -->
+    <div class="hud">
+      <!-- TOP BAR -->
+      <div class="hud-top">
+        <div class="hud-pill">
+          <span class="hud-icon">⏱</span>
+          <span id="hud-time" class="hud-val">00:00</span>
+        </div>
+        <div class="hud-pill center-pill">
+          <span class="hud-icon">☠</span>
+          <span id="hud-kills" class="hud-val red">0</span>
+          <span class="hud-sep">KILLS</span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-icon">LVL</span>
+          <span id="hud-level" class="hud-val cyan">1</span>
+        </div>
+      </div>
+
+      <!-- BOTTOM BAR -->
+      <div class="hud-bottom">
+        <!-- HEALTH -->
+        <div class="hud-stat-block">
+          <div class="hud-stat-label">HEALTH</div>
+          <div class="hud-bar-wrap">
+            <div class="hud-bar green" id="bar-health" style="width:100%"></div>
+          </div>
+          <div class="hud-stat-num" id="num-health">100</div>
+        </div>
+
+        <!-- CROSSHAIR AREA (center) -->
+        <div class="hud-center-area">
+          <!-- weapon rendered in canvas, crosshair overlay here -->
+          <div class="crosshair">
+            <div class="ch-h"></div>
+            <div class="ch-v"></div>
+          </div>
+          <!-- Muzzle flash overlay -->
+          <div class="muzzle-flash" id="muzzle-flash"></div>
+        </div>
+
+        <!-- AMMO -->
+        <div class="hud-stat-block right">
+          <div class="hud-stat-label">AMMO</div>
+          <div class="hud-bar-wrap">
+            <div class="hud-bar cyan" id="bar-ammo" style="width:100%"></div>
+          </div>
+          <div class="hud-stat-num" id="num-ammo">30</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MINIMAP -->
+    <canvas id="minimap"></canvas>
+
+    <!-- MOBILE CONTROLS -->
+    <div id="mobile-controls">
+      <div id="joystick-zone">
+        <div id="joystick-base">
+          <div id="joystick-stick"></div>
+        </div>
+      </div>
+      <button id="fire-btn">🔥<br/><span>FIRE</span></button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
